@@ -1,0 +1,30 @@
+{
+ "name": "마음나침반",
+ "short_name": "마음나침반",
+ "description": "학생 상담용 검사 앱 (에니어그램 · 도형 · 컬러DNA)",
+ "lang": "ko",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#fff8f2",
+ "theme_color": "#dff1da",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
