@@ -1716,6 +1716,37 @@ $('#rqCopy').onclick=async()=>{
 };
 
 $('#pickE').onclick=()=>show('eintro');$('#eHome').onclick=()=>show('home');$('#pickD').onclick=()=>openGuide();
+// ===== 뒤로가기: 앱이 꺼지지 않고 앞 화면으로 =====
+(function(){
+  const SECS=['home','eintro','quiz','result','dguide','dcheck','dresult','cinput','cresult'];
+  const cur=()=>SECS.find(s=>!$('#'+s).hidden)||'home';
+  const guard=()=>{if(!(history.state&&history.state.mn))history.pushState({mn:1},'')};
+  const _show=show;
+  show=function(id){_show(id);if(id!=='home')guard()};
+  const LOST='결과지를 저장하셨나요?\n나가면 결과가 사라져요. 처음 화면으로 갈까요?';
+  window.addEventListener('popstate',()=>{
+    const ov=$('#imgOv');
+    if(ov&&!ov.hidden){ov.querySelector('.ovtop button').click();guard();return}
+    const s=cur();
+    if(s==='home')return;
+    let to='home';
+    if(s==='quiz'){
+      if(page>0){page--;renderPage();window.scrollTo(0,0);guard();return}
+      to='eintro';
+      if(ans.some(v=>v)&&!confirm('지금까지 고른 답이 사라져요. 검사를 그만둘까요?')){guard();return}
+    }
+    else if(s==='result'){if(!confirm(LOST)){guard();return}}
+    else if(s==='dguide'){if(gIdx>0){$('#gPrev').click();guard();return}}
+    else if(s==='dcheck'){to='dguide'}
+    else if(s==='dresult'){to='dcheck'}
+    else if(s==='cresult'){to='cinput'}
+    if(to==='dguide'){openGuide()}
+    else if(to==='dcheck'){_show('dcheck');renderCheck()}
+    else if(to==='cinput'){openColor()}
+    else _show(to);
+    if(to!=='home')guard();
+  });
+})();
 </script>
 <div id="instBar" hidden style="position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:900;background:#fff;border-radius:20px;box-shadow:0 6px 24px rgba(74,42,49,.18);padding:12px 14px;display:flex;gap:10px;align-items:center;font-size:14.5px;line-height:1.45;word-break:keep-all">
 <span style="font-size:26px">📲</span><span id="instTxt" style="flex:1">마음나침반을 폰에 앱으로 설치할 수 있어요.</span>
